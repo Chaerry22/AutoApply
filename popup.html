@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=360">
+  <title>Job App Filler</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Job App Filler</h1>
+
+  <div class="section">
+    <div class="section-title">Name</div>
+    <div class="row">
+      <div>
+        <label for="firstName">First name</label>
+        <input type="text" id="firstName" placeholder="John">
+      </div>
+      <div>
+        <label for="lastName">Last name</label>
+        <input type="text" id="lastName" placeholder="Doe">
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Contact</div>
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="you@example.com">
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" placeholder="+1 234 567 8900">
+    <label for="phoneType">Phone type</label>
+    <select id="phoneType">
+      <option value="">—</option>
+      <option value="Home">Home</option>
+      <option value="Mobile">Mobile</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Location</div>
+    <div class="row">
+      <div>
+        <label for="city">City</label>
+        <input type="text" id="city" placeholder="City">
+      </div>
+      <div>
+        <label for="state">State / Province</label>
+        <input type="text" id="state" placeholder="State">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="zip">ZIP / Postal code</label>
+        <input type="text" id="zip" placeholder="ZIP">
+      </div>
+      <div>
+        <label for="country">Country</label>
+        <input type="text" id="country" placeholder="Country">
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Links</div>
+    <label for="linkedin">LinkedIn URL</label>
+    <input type="url" id="linkedin" placeholder="https://linkedin.com/in/...">
+    <label for="portfolio">Portfolio / Website</label>
+    <input type="url" id="portfolio" placeholder="https://...">
+  </div>
+
+  <div class="section">
+    <div class="section-title">Job experience(s)</div>
+    <p class="section-hint">Add your work history (most recent first). Used to fill employment sections on applications.</p>
+    <div id="experienceList"></div>
+    <button type="button" class="btn-add-experience" id="addExperience">+ Add experience</button>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Education</div>
+    <label for="school">School / University</label>
+    <input type="text" id="school" placeholder="University name">
+    <div class="row">
+      <div>
+        <label for="degree">Degree</label>
+        <select id="degree">
+          <option value="">—</option>
+          <option value="High School">High School</option>
+          <option value="Associate">Associate</option>
+          <option value="Bachelor's">Bachelor's</option>
+          <option value="Master's">Master's</option>
+          <option value="PhD">PhD</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="discipline">Discipline / Major</label>
+        <input type="text" id="discipline" placeholder="e.g. Computer Science">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="educationStartDate">Start date (single field)</label>
+        <input type="text" id="educationStartDate" placeholder="e.g. 09/2015">
+      </div>
+      <div>
+        <label for="educationEndDate">End date (single field)</label>
+        <input type="text" id="educationEndDate" placeholder="e.g. 05/2019">
+      </div>
+    </div>
+    <div class="section-title" style="margin-top: 4px;">Or use month/year if the form has separate dropdowns</div>
+    <div class="row">
+      <div>
+        <label for="educationStartMonth">Start month</label>
+        <select id="educationStartMonth">
+          <option value="">—</option>
+          <option value="01">January</option>
+          <option value="02">February</option>
+          <option value="03">March</option>
+          <option value="04">April</option>
+          <option value="05">May</option>
+          <option value="06">June</option>
+          <option value="07">July</option>
+          <option value="08">August</option>
+          <option value="09">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+      </div>
+      <div>
+        <label for="educationStartYear">Start year</label>
+        <input type="text" id="educationStartYear" placeholder="e.g. 2015" maxlength="4">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="educationEndMonth">End month</label>
+        <select id="educationEndMonth">
+          <option value="">—</option>
+          <option value="01">January</option>
+          <option value="02">February</option>
+          <option value="03">March</option>
+          <option value="04">April</option>
+          <option value="05">May</option>
+          <option value="06">June</option>
+          <option value="07">July</option>
+          <option value="08">August</option>
+          <option value="09">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+      </div>
+      <div>
+        <label for="educationEndYear">End year</label>
+        <input type="text" id="educationEndYear" placeholder="e.g. 2019" maxlength="4">
+      </div>
+    </div>
+    <label for="gpa">GPA (if applicable)</label>
+    <input type="text" id="gpa" placeholder="e.g. 3.5">
+  </div>
+
+  <div class="section">
+    <div class="section-title">Work eligibility</div>
+    <div class="row">
+      <div>
+        <label for="authorizedToWork">Authorized to work in US</label>
+        <select id="authorizedToWork">
+          <option value="">—</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </div>
+      <div>
+        <label for="needSponsorship">Need sponsorship (now or later)</label>
+        <select id="needSponsorship">
+          <option value="">—</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">EEO / Demographics (optional)</div>
+    <label for="sex">Sex / Gender</label>
+    <select id="sex">
+      <option value="">—</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Non-binary">Non-binary</option>
+      <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+    <label for="veteran">Veteran status</label>
+    <select id="veteran">
+      <option value="">—</option>
+      <option value="I am a veteran">I am a veteran</option>
+      <option value="I am not a veteran">I am not a veteran</option>
+      <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+    <label for="disability">Disability status</label>
+    <select id="disability">
+      <option value="">—</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+    <label for="hispanicLatino">Hispanic or Latino</label>
+    <select id="hispanicLatino">
+      <option value="">—</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="Not Hispanic or Latino">Not Hispanic or Latino</option>
+      <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+    <label for="race">Race / Ethnicity</label>
+    <select id="race">
+      <option value="">—</option>
+      <option value="American Indian or Alaska Native">American Indian or Alaska Native</option>
+      <option value="Asian">Asian</option>
+      <option value="Black or African American">Black or African American</option>
+      <option value="Hispanic or Latino">Hispanic or Latino</option>
+      <option value="Native Hawaiian or Pacific Islander">Native Hawaiian or Pacific Islander</option>
+      <option value="White">White</option>
+      <option value="Two or more races">Two or more races</option>
+      <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Resume file (for upload fields)</div>
+    <label for="resumeFile">Upload resume (PDF or DOC) — we’ll try to attach it on job forms</label>
+    <input type="file" id="resumeFile" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <div class="resume-status" id="resumeStatus"></div>
+  </div>
+
+  <div class="section">
+    <label for="resumeSummary">Resume / About summary (for text areas)</label>
+    <textarea id="resumeSummary" placeholder="Short summary or paste a paragraph..."></textarea>
+  </div>
+
+  <div class="buttons">
+    <button type="button" class="btn-save" id="save">Save profile</button>
+    <button type="button" class="btn-fill" id="fill">Fill in</button>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
